@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arabic Document OCR · Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">ع</div>
+    <div>
+      <h1>Arabic Document OCR</h1>
+      <p>Extract key fields from scanned Arabic documents into a structured spreadsheet</p>
+    </div>
+  </div>
+  <ul class="stack">
+    <li>Python</li><li>PyTesseract</li><li>OpenCV</li><li>Pandas</li>
+  </ul>
+</header>
+
+<main class="layout">
+  <!-- Left: input -->
+  <section class="panel input">
+    <h2><span class="num">1</span> Upload</h2>
+    <label id="dropzone" class="dropzone">
+      <input id="fileInput" type="file" accept=".png,.jpg,.jpeg,.tif,.tiff,.bmp,.webp" multiple hidden>
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      <strong>Drop scanned documents here</strong>
+      <span>or click to browse · PNG, JPG, TIFF · multiple files OK</span>
+    </label>
+
+    <h3>Or try a sample</h3>
+    <p class="hint">Synthetic forms with fictional data, rotated and noised like phone scans.</p>
+    <div class="samples">
+      {% for s in samples %}
+      <button class="sample" data-sample="{{ s }}" title="Run OCR on {{ s }}">
+        <img src="/samples/{{ s }}" alt="{{ s }}" loading="lazy">
+        <span>{{ s.replace('.jpg','') }}</span>
+      </button>
+      {% endfor %}
+    </div>
+    <button id="runAll" class="btn ghost wide">Run all samples</button>
+  </section>
+
+  <!-- Middle: pipeline viewer -->
+  <section class="panel viewer">
+    <div class="panel-head">
+      <h2><span class="num">2</span> Preprocessing</h2>
+      <div id="meta" class="meta"></div>
+    </div>
+    <div class="tabs" id="stepTabs" role="tablist"></div>
+    <div class="stage" id="stage">
+      <div class="empty">
+        <p>Upload a document or pick a sample to see the OpenCV pipeline:</p>
+        <ol class="pipeline">
+          <li>Grayscale &amp; upscale</li><li>Shadow removal &amp; denoise</li>
+          <li>Deskew</li><li>Adaptive threshold &amp; line removal</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Right: fields -->
+  <section class="panel fields">
+    <div class="panel-head">
+      <h2><span class="num">3</span> Extracted fields</h2>
+      <span class="hint" id="editHint" hidden>Click a value to correct it</span>
+    </div>
+    <div id="fieldList" class="field-list">
+      {% for f in fields %}
+      <div class="field placeholder">
+        <div class="labels"><span class="en">{{ f.label }}</span><span class="ar" lang="ar">{{ f.arabic }}</span></div>
+        <div class="value">—</div>
+      </div>
+      {% endfor %}
+    </div>
+    <details class="raw">
+      <summary>Raw OCR text</summary>
+      <pre id="rawText" dir="rtl" lang="ar">No document processed yet.</pre>
+    </details>
+  </section>
+
+  <!-- Bottom: spreadsheet -->
+  <section class="panel sheet">
+    <div class="panel-head">
+      <h2><span class="num">4</span> Spreadsheet <small id="rowCount">0 documents</small></h2>
+      <div class="actions">
+        <button id="clearBtn" class="btn ghost" disabled>Clear</button>
+        <button id="csvBtn" class="btn ghost" disabled>Download CSV</button>
+        <button id="xlsxBtn" class="btn primary" disabled>Download Excel</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="sheet">
+        <thead><tr><th>File</th>{% for f in fields %}<th>{{ f.label }}</th>{% endfor %}<th>Conf.</th><th>Status</th></tr></thead>
+        <tbody><tr class="empty-row"><td colspan="{{ fields|length + 3 }}">Processed documents will appear here, one row each.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<footer>Demo build · sample data is fictional · OCR runs locally with Tesseract</footer>
+
+<script>window.FIELDS = {{ fields|tojson }};</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
