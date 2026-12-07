@@ -8,8 +8,12 @@ Extracts key fields from scanned Arabic documents and fills a structured spreads
 ![Pandas](https://img.shields.io/badge/Pandas-export-150458?logo=pandas&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-web%20demo-000000?logo=flask)
 
-> **Demo repository.** This is a public, self-contained demo of the approach. All sample documents are
-> synthetic and contain **fictional data only**. The template is a generic registration form, not any real
+> **About this repository:** the original version of this tool was built for and used on **real scanned
+> Arabic documents**. That code and the documents are confidential, so they are not published here.
+>
+> This repo is a **public demo re-implementation** of the same approach (OpenCV preprocessing → Tesseract OCR →
+> field extraction → spreadsheet), written so it can be shared and run by anyone. All sample documents are
+> **synthetic and contain fictional data only**. The template is a generic registration form, not any real
 > organisation's document.
 
 ![Demo](docs/demo.gif)
