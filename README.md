@@ -12,7 +12,9 @@ Extracts key fields from scanned Arabic documents and fills a structured spreads
 > synthetic and contain **fictional data only**. The template is a generic registration form, not any real
 > organisation's document.
 
-![Screenshot](docs/screenshot.png)
+![Demo](docs/demo.gif)
+
+▶️ [Watch the full-quality demo video (MP4)](docs/demo.mp4) · 🖼️ [Screenshot](docs/screenshot.png)
 
 ## What it does
 
